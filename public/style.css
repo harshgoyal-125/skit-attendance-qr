@@ -196,7 +196,8 @@ input.invalid, select.invalid { border-color: var(--err); box-shadow: 0 0 0 3px 
 .footnote { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 26px; }
 
 /* admin */
-.admin-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.admin-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 44px 0 18px; }
+@media (max-width: 520px) { .admin-head { margin-top: 52px; } .head-actions { width: 100%; } }
 .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
 .inline-form .field { margin: 0; min-width: 150px; }
