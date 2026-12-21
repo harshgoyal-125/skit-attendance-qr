@@ -1,7 +1,7 @@
 'use strict';
 
 const EMAIL_RE = /^b[a-z0-9._%+-]*@skit\.ac\.in$/i;
-const BRANCHES = ['CSE', 'IT', 'DS', 'AI', 'ECE', 'EEE', 'ME', 'CE', 'Other'];
+const BRANCHES = ['CE', 'CSE', 'CSE (AI)', 'CSE (DS)', 'CSE (IoT)', 'EE', 'ECE', 'IT', 'ME'];
 
 function clean(s) {
   return typeof s === 'string' ? s.trim().replace(/\s+/g, ' ') : '';
@@ -29,8 +29,9 @@ function validateCheckin(body) {
     errors.rollNumber = 'Enter your roll number (letters, digits, / or -).';
   }
 
-  const branch = clean(body.branch).toUpperCase();
-  if (!BRANCHES.includes(branch)) {
+  const branchInput = clean(body.branch);
+  const branch = BRANCHES.find((b) => b.toLowerCase() === branchInput.toLowerCase()) || '';
+  if (!branch) {
     errors.branch = 'Select your branch.';
   }
 
@@ -42,7 +43,7 @@ function validateCheckin(body) {
 
   const email = clean(body.email).toLowerCase();
   if (!EMAIL_RE.test(email)) {
-    errors.email = 'Email must start with "b" and end with @skit.ac.in (e.g. B2412XX@skit.ac.in).';
+    errors.email = 'Email must start with "b" and end with @skit.ac.in (e.g. b2412XX@skit.ac.in).';
   }
 
   return {

@@ -77,7 +77,7 @@ function landingPage() {
         <p class="lede">Student attendance is marked by scanning the QR code your teacher shows in class. Each session has its own QR and its own link.</p>
         <ul class="ticks">
           <li>Name, College ID, Year, Roll Number, Branch, Mobile and college email</li>
-          <li>One entry per student per session</li>
+          <li>One attendance submission per student</li>
           <li>Admin report downloads as CSV</li>
         </ul>
         <p class="muted small">If you are a student, ask for the QR or the link for today's session. If you are the admin, use your private admin link.</p>
@@ -110,7 +110,7 @@ function studentPage(session, opts = {}) {
       </section>` : `
       <form id="checkinForm" class="card form" novalidate>
         <h2>Mark your attendance</h2>
-        <p class="muted small">All fields are required. Use your own details only.</p>
+        <p class="muted small">All fields are required. Use your own details only. Each student can submit attendance only once across all sessions.</p>
 
         <div class="field">
           <label for="name">Full name</label>
@@ -126,7 +126,7 @@ function studentPage(session, opts = {}) {
           </div>
           <div class="field">
             <label for="rollNumber">Roll number</label>
-            <input id="rollNumber" name="rollNumber" type="text" autocomplete="off" placeholder="e.g. 24CS012" required>
+            <input id="rollNumber" name="rollNumber" type="text" autocomplete="off" placeholder="e.g. 24ESKIT0XX" required>
             <p class="err" data-for="rollNumber"></p>
           </div>
         </div>
@@ -161,7 +161,7 @@ function studentPage(session, opts = {}) {
 
         <div class="field">
           <label for="email">College email</label>
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="e.g. B2412XX@skit.ac.in" required>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="e.g. b2412XX@skit.ac.in" required>
           <p class="hint">Must start with <b>b</b> and end with <b>@skit.ac.in</b></p>
           <p class="err" data-for="email"></p>
         </div>
@@ -172,10 +172,10 @@ function studentPage(session, opts = {}) {
 
       <section class="card success hidden" id="successCard">
         <div class="check">✓</div>
-        <h2>Attendance marked</h2>
+        <h2>Attendance complete</h2>
         <p class="muted" id="successWho"></p>
         <p class="muted small" id="successWhen"></p>
-        <button class="btn ghost" type="button" id="againBtn">Mark another student</button>
+        <p class="muted small">Each student can submit attendance only once.</p>
       </section>
       `}
 
@@ -218,7 +218,7 @@ function adminPage(token) {
 
       <section class="card">
         <h2>New session</h2>
-        <p class="muted small">Every session gets its own QR and link. Students can mark once per session.</p>
+        <p class="muted small">Every session gets its own QR and link. Each student can submit once overall.</p>
         <form id="sessionForm" class="inline-form">
           <div class="field grow">
             <label for="sTitle">Session title</label>
@@ -232,8 +232,7 @@ function adminPage(token) {
             <label for="sBranch">Branch</label>
             <select id="sBranch" name="branch">
               <option value="All">All</option>
-              <option>CSE</option><option>IT</option><option>DS</option><option>AI</option>
-              <option>ECE</option><option>EEE</option><option>ME</option><option>CE</option>
+              ${BRANCHES.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join('')}
             </select>
           </div>
           <button class="btn primary" type="submit">Create session</button>

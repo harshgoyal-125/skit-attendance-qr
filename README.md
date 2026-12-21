@@ -16,7 +16,7 @@ Live: https://skit-attendance-qr.onrender.com
 - All seven fields are mandatory.
 - Email must start with `b` and end with `@skit.ac.in` (checked on the client and the server).
 - Mobile must be a 10-digit Indian number.
-- One entry per student per session: the database has unique indexes on (session, College ID) and (session, email).
+- One attendance entry per student overall: College ID and email are each unique across every session. There is no repeat-submit option.
 - Sessions can be closed (no new entries) and reopened.
 - The admin link is a long random token in the URL; without it every admin route returns 404.
 

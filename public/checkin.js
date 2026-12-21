@@ -38,28 +38,12 @@
     successCard.classList.remove('hidden');
     document.getElementById('successWho').textContent = name ? name + ', your attendance is recorded.' : 'Your attendance is recorded.';
     document.getElementById('successWhen').textContent = at ? 'Marked at ' + at : '';
-    var again = document.getElementById('againBtn');
-    if (again) again.classList.add('hidden');
   }
 
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && saved.name) alreadyMarked(saved.name, saved.at);
   } catch (e) {}
-
-  var againBtn = document.getElementById('againBtn');
-  if (againBtn) {
-    againBtn.addEventListener('click', function () {
-      successCard.classList.add('hidden');
-      form.classList.remove('hidden');
-      form.reset();
-      clearErrors();
-      setNote('');
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      var first = form.querySelector('[name="name"]');
-      if (first) first.focus();
-    });
-  }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -103,7 +87,6 @@
         } else if (out.status === 409) {
           showErrors(out.body.fields || {});
           setNote(out.body.error || '');
-          try { localStorage.setItem(KEY, JSON.stringify({ name: payload.name, at: '' })); } catch (e) {}
         } else if (out.body && out.body.fields) {
           showErrors(out.body.fields);
           setNote(out.body.error || '');

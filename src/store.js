@@ -30,8 +30,8 @@ async function init() {
     const attendance = db.collection('attendance');
     await sessions.createIndex({ id: 1 }, { unique: true });
     await sessions.createIndex({ code: 1 }, { unique: true });
-    await attendance.createIndex({ sessionId: 1, collegeId: 1 }, { unique: true });
-    await attendance.createIndex({ sessionId: 1, email: 1 }, { unique: true });
+    await attendance.createIndex({ collegeId: 1 }, { unique: true });
+    await attendance.createIndex({ email: 1 }, { unique: true });
     impl = mongoImpl(sessions, attendance);
     impl.kind = 'mongo';
   } else {
@@ -178,10 +178,10 @@ function fileImpl(file) {
       return true;
     },
     async addAttendance(doc) {
-      if (state.attendance.some((a) => a.sessionId === doc.sessionId && a.collegeId === doc.collegeId)) {
+      if (state.attendance.some((a) => a.collegeId === doc.collegeId)) {
         return { ok: false, duplicate: 'collegeId' };
       }
-      if (state.attendance.some((a) => a.sessionId === doc.sessionId && a.email === doc.email)) {
+      if (state.attendance.some((a) => a.email === doc.email)) {
         return { ok: false, duplicate: 'email' };
       }
       state.attendance.push({ ...doc });

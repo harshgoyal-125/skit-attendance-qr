@@ -162,9 +162,9 @@ app.post('/api/checkin', async (req, res, next) => {
       return res.status(409).json({
         error:
           result.duplicate === 'email'
-            ? 'This email has already marked attendance for this session.'
-            : 'This College ID has already marked attendance for this session.',
-        fields: { [field]: 'Already marked for this session.' }
+            ? 'Attendance is already recorded for this email. Each student can submit only once.'
+            : 'Attendance is already recorded for this College ID. Each student can submit only once.',
+        fields: { [field]: 'Attendance has already been recorded.' }
       });
     }
     const count = await storeModule.store.countAttendance(session.id);
