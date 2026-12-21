@@ -162,8 +162,8 @@ app.post('/api/checkin', async (req, res, next) => {
       return res.status(409).json({
         error:
           result.duplicate === 'email'
-            ? 'Attendance is already recorded for this email. Each student can submit only once.'
-            : 'Attendance is already recorded for this College ID. Each student can submit only once.',
+            ? 'Attendance is already recorded for this email in this session. Each student can submit once per session.'
+            : 'Attendance is already recorded for this College ID in this session. Each student can submit once per session.',
         fields: { [field]: 'Attendance has already been recorded.' }
       });
     }
