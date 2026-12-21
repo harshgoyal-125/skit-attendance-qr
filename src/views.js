@@ -110,7 +110,7 @@ function studentPage(session, opts = {}) {
       </section>` : `
       <form id="checkinForm" class="card form" novalidate>
         <h2>Mark your attendance</h2>
-        <p class="muted small">All fields are required. Use your own details only. Each student can submit attendance only once across all sessions.</p>
+        <p class="muted small">All fields are required. Use your own details only. Each student can submit attendance once per session.</p>
 
         <div class="field">
           <label for="name">Full name</label>
@@ -175,7 +175,7 @@ function studentPage(session, opts = {}) {
         <h2>Attendance complete</h2>
         <p class="muted" id="successWho"></p>
         <p class="muted small" id="successWhen"></p>
-        <p class="muted small">Each student can submit attendance only once.</p>
+        <p class="muted small">Each student can submit attendance once per session.</p>
       </section>
       `}
 
@@ -218,7 +218,7 @@ function adminPage(token) {
 
       <section class="card">
         <h2>New session</h2>
-        <p class="muted small">Every session gets its own QR and link. Each student can submit once overall.</p>
+        <p class="muted small">Every session gets its own QR and link. Each student can submit once per session.</p>
         <form id="sessionForm" class="inline-form">
           <div class="field grow">
             <label for="sTitle">Session title</label>
