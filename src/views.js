@@ -48,9 +48,9 @@ function layout({ title, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef4ff">
 <title>${esc(title)}</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M9 9h5v5H9zm9 0h5v5h-5zM9 18h5v5H9zm9 0h5v5h-5z' fill='white'/%3E%3C/svg%3E">
-<script src="/theme.js"></script>
+<script src="/theme.js?v=3"></script>
 </head>
 <body class="${esc(bodyClass)}">
 ${body}
@@ -182,7 +182,7 @@ function studentPage(session, opts = {}) {
       <p class="footnote">Swami Keshvanand Institute of Technology, Jaipur</p>
     </main>
     <script>window.SESSION = ${JSON.stringify({ code: session.code, title: session.title, open: session.open !== false })};</script>
-    <script src="/checkin.js"></script>`;
+    <script src="/checkin.js?v=3"></script>`;
   return layout({ title: `${session.title} · SKIT Attendance`, body, bodyClass: 'student' });
 }
 
@@ -277,7 +277,7 @@ function adminPage(token) {
       <p class="footnote">Keep this admin link private. Anyone with it can see and download attendance.</p>
     </main>
     <script>window.ADMIN_TOKEN = ${JSON.stringify(token)};</script>
-    <script src="/admin.js"></script>`
+    <script src="/admin.js?v=3"></script>`
   });
 }
 
